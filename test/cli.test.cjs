@@ -1,0 +1,42 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {spawnSync} = require("node:child_process");
+const {join} = require("node:path");
+const fs = require("node:fs");
+const {tmpdir} = require("node:os");
+const cli = join(__dirname, "..", "scripts/trial.cjs");
+const run = (...args) => spawnSync(process.execPath, [cli, ...args], {encoding: "utf8"});
+test("simulate, replay, reject mixed modes and protect existing files", t => {
+  const dir = fs.mkdtempSync(join(tmpdir(), "perceptual crossing "));
+  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  const name = join(dir, "example trial");
+  const normal = run("--layout", "varied", "--out", name);
+  assert.equal(normal.status, 0, normal.stderr);
+  const parsed = JSON.parse(normal.stdout);
+  assert.equal(parsed.layout, "varied");
+  assert.equal(parsed.simulation, true);
+  assert.equal(parsed.csvVerified, false);
+  assert.equal(parsed.keyboardSide, -1);
+  const again = run("--replay", name + ".json", "--out", name + "-replay");
+  assert.equal(again.status, 0, again.stderr);
+  assert.deepEqual(JSON.parse(again.stdout), {...parsed, replay:true});
+  assert.equal(fs.readFileSync(name + ".csv", "utf8"), fs.readFileSync(name + "-replay.csv", "utf8"));
+  const check = ["--replay", name + ".json", "--csv", name + ".csv"];
+  const ok = run(...check);
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.deepEqual(JSON.parse(ok.stdout), {...parsed, replay:true, csvVerified:true});
+  fs.appendFileSync(name + ".csv", "changed");
+  assert.match(run(...check, "--out", name + "-bad").stderr, /CSV does not match/);
+  assert.equal(fs.existsSync(name + "-bad.json"), false);
+  assert.notEqual(run("--csv", name + ".csv").status, 0);
+  assert.match(run("--out", name).stderr, /not be replaced/);
+  assert.notEqual(run("--replay", name + ".json", "--seed", "1").status, 0);
+});
+test("CLI historical fixture and invalid input", () => {
+  const legacy = run("--legacy", "--p2", "lstm");
+  assert.equal(legacy.status, 0, legacy.stderr);
+  assert.equal(JSON.parse(legacy.stdout).csvSHA256, "f2673e1fdf63ff55bc515bd1dd14a40f7908d59d8799dfb722ba61151c1877a2");
+  for (const args of [["--seed","1.5"],["--seed","4294967296"],["--p1","unknown"],["--layout","varied","--legacy"]])
+    assert.equal(run(...args).status, 1);
+});

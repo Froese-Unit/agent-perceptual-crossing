@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 286" role="img" aria-labelledby="name description">
+<title id="name">One signal, three possible sources</title>
+<desc id="description">A red focal player, a blue partner, its shadow one quarter-turn clockwise and a fixed object. A short timeline shows sensing before choosing a movement.</desc>
+<rect width="940" height="286" rx="16" fill="#f2f6f7"/>
+<g font-family="system-ui, sans-serif" fill="#192f3b">
+  <circle cx="202" cy="145" r="103" fill="white" stroke="#dbe4e7" stroke-width="24"/>
+  <circle cx="202" cy="145" r="103" fill="none" stroke="#7c939b" stroke-width="1.5"/>
+  <g font-size="16" font-weight="600">
+    <circle cx="99" cy="145" r="12" fill="#bd392f"/><text x="26" y="151">You</text>
+    <circle cx="202" cy="42" r="12" fill="#295faa"/><text x="228" y="35">Partner</text>
+    <circle cx="305" cy="145" r="11" stroke="#295faa" fill="white" stroke-width="3"/><text x="332" y="151">Shadow</text>
+    <rect x="191" y="237" width="22" height="22" fill="#506571"/><text x="231" y="260">Fixed object</text>
+  </g>
+  <g text-anchor="middle" font-size="16"><text x="202" y="140">600 ring units</text><text x="202" y="163">per lap</text></g>
+  <path d="M431 32v222" stroke="#c2d4d9"/>
+  <text x="465" y="65" font-size="23" font-weight="700">One signal, three possible sources</text>
+  <g font-size="17">
+    <text x="465" y="103">The shadow follows the partner 150 units ahead.</text>
+    <text x="465" y="132">Only you can sense your fixed object.</text>
+    <text x="465" y="161">Each contact produces the same buzz.</text>
+    <rect x="465" y="190" width="430" height="54" rx="8" fill="#00685d"/>
+    <text x="680" y="223" fill="white" text-anchor="middle">Sense → Move → Sense again, every 20 ms</text>
+  </g>
+</g>
+</svg>

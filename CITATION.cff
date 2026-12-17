@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the exact revision and protocol used."
+type: software
+title: "Perceptual Crossing"
+version: "1.0.0"
+license: MIT
+doi: "10.5281/zenodo.25320264"
+authors:
+  - family-names: Psyllos
+    given-names: Aleksandra
+  - name: Embodied Cognitive Science Unit, Okinawa Institute of Science and Technology
+repository-code: "https://github.com/Froese-Unit/agent-perceptual-crossing"
+abstract: "Offline simulator of perceptual crossing for comparing agents and exploring human–agent interaction."
+keywords:
+  - perceptual crossing
+  - social interaction
+  - embodied cognition
+  - artificial intelligence

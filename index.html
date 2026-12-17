@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Perceptual Crossing · Experiment simulator</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="8" cy="11" r="5.5" fill="#c64138"/><circle cx="32" cy="29" r="5.5" fill="#295faa"/>
+  </svg>
+  <div><h1>Perceptual Crossing</h1><span class="muted">Embodied Cognitive Science Unit · OIST</span></div>
+  <button id="guide" disabled>How to play</button>
+</header>
+<p id="startup" role="status">Starting the simulator… If this message stays here, extract the entire ZIP and open <b>index.html</b> in a desktop browser with JavaScript enabled. Keep the <b>src</b> and <b>agents</b> folders beside it.</p>
+<main id="simulator" hidden>
+  <section class="settings" aria-labelledby="setup">
+    <h2 id="setup">Trial setup</h2>
+    <p id="problems" role="alert"></p>
+    <label for="player0"><i class="p0"></i>Player 1 · Red</label>
+    <select id="player0"></select>
+    <label for="player1"><i class="p1"></i>Player 2 · Blue</label>
+    <select id="player1"></select>
+    <div class="pair">
+      <div><label for="layout">Start</label><select id="layout">
+        <option value="standard">Opposite</option><option value="varied">Varied</option>
+      </select></div>
+      <div><label for="speed">Speed</label><select id="speed">
+        <option value="1">1×</option><option value="3">3×</option><option value="10">10×</option>
+      </select></div>
+    </div>
+    <p class="muted">Changing a player or start position begins a fresh trial.</p>
+    <div class="pair"><button class="primary" id="restart">New trial</button><button id="pause">Pause</button></div>
+    <label id="repeatRow"><input type="checkbox" id="repeat" checked> Repeat agent trials</label>
+    <label id="showPartnerRow" hidden><input type="checkbox" id="showPartner"> Reveal partner for practice</label>
+    <label id="soundRow" hidden><input type="checkbox" id="sound" checked> Sound on contact</label>
+    <details>
+      <summary>Display options</summary>
+      <label><input type="checkbox" id="all"> Show both sets of objects</label>
+      <label><input type="checkbox" id="clicks" checked> Show agent clicks</label>
+      <label><input type="checkbox" id="result" checked> Explain final scores</label>
+      <p id="model" class="muted"></p>
+    </details>
+  </section>
+  <section class="stage" aria-label="Simulation">
+    <div class="stagehead"><strong id="mode"></strong><span id="trialId"></span></div>
+    <div id="play" tabindex="0" role="group" aria-label="Play area" aria-describedby="keys">
+      <canvas id="ring" role="img" aria-label="Positions on the circular track"></canvas>
+      <p id="keys"></p>
+    </div>
+    <a id="summaryLink" href="#live" hidden>Go to results and downloads</a>
+    <div id="legend">
+      <span><i class="p0"></i>Player 1</span><span><i class="p1"></i>Player 2</span>
+      <span><i class="shadow"></i>Shadow</span><span><i class="object"></i>Fixed object</span>
+    </div>
+    <div id="chart"><h2>Position over time</h2>
+      <canvas id="trace" role="img" aria-label="Position in ring units over the trial. Orange marks indicate contact."></canvas>
+    </div>
+  </section>
+  <section class="readings" aria-labelledby="live">
+    <h2 id="live" tabindex="-1">Trial observations</h2>
+    <p id="msg" role="status"></p>
+    <p id="assist" hidden>Practice · partner revealed during this trial</p>
+    <dl>
+      <div><dt>Elapsed</dt><dd id="rT"></dd></div>
+      <div id="rowC"><dt id="myLabel"></dt><dd id="rC"></dd></div>
+      <div id="rowP"><dt id="otherLabel"></dt><dd id="rP"></dd></div>
+    </dl>
+    <div id="episodes">
+      <h3 id="perspective"></h3>
+      <dl>
+        <div><dt>Episodes</dt><dd id="rN"></dd></div>
+        <div><dt>Partner</dt><dd id="rA"></dd></div>
+        <div><dt>Shadow</dt><dd id="rS"></dd></div>
+        <div><dt>Fixed object</dt><dd id="rF"></dd></div>
+        <div><dt>Mixed</dt><dd id="rM"></dd></div>
+      </dl>
+    </div>
+    <div class="export">
+      <h2>Last complete trial</h2>
+      <p id="file" class="muted">Finish a trial to enable downloads.</p>
+      <div class="pair"><button id="save" disabled>CSV</button><button id="log" disabled>Replay JSON</button></div>
+      <label id="autoRow"><input type="checkbox" id="autosave"> Auto-download agent CSVs</label>
+      <p id="download" role="status"></p>
+    </div>
+  </section>
+</main>
+<footer>Offline simulation · 60 seconds per trial · Files stay on this device</footer>
+<dialog id="help" aria-labelledby="how">
+  <h2 id="how">Can you find a responsive partner?</h2>
+  <p>Each player moves around a ring. Your partner, a shadow that follows them and a fixed object all feel the same when you touch them. The orange pulse marks contact.</p>
+  <ol>
+    <li>Watch the agents first. A red or blue disc is a player, a hollow circle is a shadow and a square is fixed.</li>
+    <li>Select <b>You (keyboard)</b> on either side to start over. Switching sides keeps the same partner. The other player and the objects disappear from view.</li>
+    <li>Use <kbd>←</kbd> and <kbd>→</kbd> to move. Try reversing after a buzz. Does the other player come back?</li>
+    <li>Press <kbd>Space</kbd> when you think you have found the partner. Only your first press counts. A contact can receive credit for up to 500 ms after it ends.</li>
+  </ol>
+  <p>In the play area, press <kbd>P</kbd> to pause or resume and <kbd>Enter</kbd> to start again. Tab to use the controls. Select <b>Varied</b> to change the starting separation. Revealing the partner marks the trial as practice.</p>
+  <p>Use only agent files you trust. They run as code on this page. Keyboard recordings can contain personal behavior. Keep them private.</p>
+  <form method="dialog"><button class="primary">Got it</button></form>
+</dialog>
+<script src="src/build.js"></script>
+<script src="src/pce_sim.js"></script>
+<script src="src/pce_ui.js"></script>
+
+<!-- Add trusted, local agent files here. One file registers one agent. -->
+<script src="agents/lstm_imitation.js"></script>
+<script src="agents/simple_rule.js"></script>
+<!-- <script src="agents/my_agent.js"></script> -->
+</body>
+</html>

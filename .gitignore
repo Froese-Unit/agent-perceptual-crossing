@@ -1,0 +1,26 @@
+# Local fixtures and generated trial logs stay out of the repository.
+/tests/
+/runs/
+*.csv
+pce_sim_*.json
+agents/my_agent.js
+node_modules/
+__pycache__/
+.DS_Store
+
+# Keep recording archives, derived arrays and training runs local.
+/.venv/
+/training/behavioral_data/
+/training/runs/
+/training/.ipynb_checkpoints/
+*.zip
+*.keras
+*.h5
+*.npz
+*.npy
+**/pce*/trials/
+# Locally converted agents need a separate release review.
+agents/*.js
+!agents/simple_rule.js
+!agents/template.js
+!agents/lstm_imitation.js
