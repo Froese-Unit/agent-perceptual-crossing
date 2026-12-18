@@ -96,6 +96,8 @@ This identifies the numeric payload. It does not authenticate its training sourc
 
 ## Train a new model
 
+The [training and methods guide](training-methods.md) explains how to choose an architecture, test timing and compare a new controller with the bundled agent in live trials.
+
 The [preprocessor](../training/1_preprocessing.ipynb) checks both players’ contact
 signals and groups games by pair for the train, validation and test partitions.
 The [training notebook](../training/2_training.ipynb) allows up to 1,000 epochs with patience 300,

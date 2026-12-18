@@ -1,5 +1,7 @@
 # Train and check an imitation agent
 
+Read the [methods guide](../docs/training-methods.md) for architecture choices, a worked training example, latency measurement and behavioral evaluation. When comparing models, stop after section 4 of the training notebook. Section 5 evaluates the test set and should run only after you select the model.
+
 These notebooks are an **example for training your own agent**. The original author describes the settings as a template. The browser works without it. The source notebooks specify ECSU-PCE 2023, a pair-level split, one 64-unit LSTM and two prediction heads. A recipe alone cannot identify a historical checkpoint.
 
 ## Try a complete run with generated data

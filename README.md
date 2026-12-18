@@ -48,6 +48,8 @@ Each controller gets the distance it moved and a contact fraction every 20 ms. I
 
 ## Train and export a controller
 
+The [training and methods guide](docs/training-methods.md) follows a controller from human trajectories to real-time interaction. It includes an example you can run without participant data to measure compute time and see why a credited hit can differ from contact at the instant of a press.
+
 The optional [training workflow](training/README.md) takes you from recorded actions to a two-head Keras LSTM, through a held-out evaluation, to a local JavaScript agent. To try the whole pipeline without any recordings, use Python 3.12 in a separate environment with Node on your path.
 
 ```sh
